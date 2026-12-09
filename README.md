@@ -2,6 +2,10 @@
 
 A retrieval-augmented chat agent built in [n8n](https://n8n.io). It answers questions about your documents in the language the user asks in (English, Tamil or Sinhala), even when the answer lives in a document written in a different language.
 
+Documents are split into chunks, embedded with a multilingual model and stored in Qdrant. A chat agent retrieves the most relevant chunks and answers only from them, so a Sinhala question can be answered from an English or Tamil document, with the source file cited. When the documents don't cover a question, the agent says it doesn't know instead of guessing.
+
+The repo includes a Docker setup, two importable n8n workflows (ingestion and chat), a small sample knowledge base in all three languages, and a 15-question test set for checking retrieval and answer quality across languages.
+
 ## How it works
 
 ```
