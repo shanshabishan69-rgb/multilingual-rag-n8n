@@ -19,9 +19,9 @@ Qdrant vector store                          |- Window buffer memory
 
 | Piece | Choice | Why |
 |---|---|---|
-| Embeddings | OpenAI `text-embedding-3-small` | Multilingual, so a Sinhala question can match an English chunk |
+| Embeddings | Google Gemini `gemini-embedding-001` | Multilingual, so a Sinhala question can match an English chunk |
 | Vector store | Qdrant (Docker) | Free, local, has an n8n node |
-| Chat model | OpenAI `gpt-4o-mini` | Cheap; swap for Gemini/Claude in one node |
+| Chat model | Google Gemini `gemini-2.5-flash` | Fast, has a free tier; swap for OpenAI/Claude in one node |
 | Chunking | 800 chars, 100 overlap, recursive | Splits on paragraphs/sentences first |
 
 ## Quick start
@@ -33,7 +33,7 @@ Qdrant vector store                          |- Window buffer memory
    n8n: http://localhost:5678 , Qdrant: http://localhost:6333/dashboard
 
 2. **Create credentials in n8n** (Credentials menu)
-   - `OpenAI API` with your key
+   - `Google Gemini(PaLM) API` with your key from https://aistudio.google.com/apikey
    - `Qdrant API`: URL `http://qdrant:6333`, no API key needed locally
 
 3. **Import the workflows** (Workflows -> Import from file)
@@ -60,10 +60,12 @@ For each question, record: correct answer? answered in the right language? cited
 
 ## Swapping models
 
-- **Free/local embeddings**: uncomment `ollama` in `docker-compose.yml`, run `docker exec -it <ollama-container> ollama pull bge-m3`, then replace the OpenAI embeddings nodes with *Embeddings Ollama* (`bge-m3`). Use the same embedding model in both workflows, and re-ingest after changing it.
-- **Other chat models**: replace the *Chat Model* node with Gemini or Anthropic.
+- **Free/local embeddings**: uncomment `ollama` in `docker-compose.yml`, run `docker exec -it <ollama-container> ollama pull bge-m3`, then replace the Gemini embeddings nodes with *Embeddings Ollama* (`bge-m3`). Use the same embedding model in both workflows, and re-ingest after changing it.
+- **Other chat models**: replace the *Chat Model* node with OpenAI or Anthropic. If a Gemini model name is not available in your account, pick another from the node's model dropdown.
 
 ## Tips for Tamil and Sinhala
+
+- If you change the embedding model after ingesting, delete the `multilingual_docs` collection in the Qdrant dashboard and run workflow 01 again, because vector sizes differ between models.
 
 - Always evaluate in all three languages. Quality differs by model.
 - If retrieval is weak for a language, add a step that translates the query to English before the vector search.
