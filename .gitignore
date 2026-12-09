@@ -1,0 +1,8 @@
+.env
+*.log
+.DS_Store
+node_modules/
+n8n_data/
+qdrant_data/
+# n8n exports can embed credential IDs; review before committing real exports
+*.credentials.json

@@ -1,0 +1,16 @@
+id,question_language,question,expected_answer,answer_lives_in
+1,en,What time does the library open on Saturdays?,9:00 am to 1:00 pm,en
+2,en,Do I need to pay for membership?,No - free; bring NIC or student ID,en
+3,en,How much is the late fee?,Rs. 10 per day per book,ta
+4,en,How long is a computer lab session?,60 minutes,si
+5,ta,சனிக்கிழமை நூலகம் எப்போது திறக்கும்?,9:00 am to 1:00 pm,en
+6,ta,தாமதக் கட்டணம் எவ்வளவு?,Rs. 10 per day per book,ta
+7,ta,குழந்தைகளுக்கான கதை நேரம் எப்போது?,Wednesdays at 3:00 pm,si
+8,ta,நூலகத்தில் எத்தனை புத்தகங்கள் இரவல் வாங்கலாம்?,5 books,ta
+9,si,පුස්තකාලය සෙනසුරාදා විවෘත වන්නේ කීයටද?,9:00 am to 1:00 pm,en
+10,si,පොතක් ප්‍රමාද වුවොත් දඩය කීයද?,Rs. 10 per day per book,ta
+11,si,පරිගණක විද්‍යාගාරයේ ස්ථාන කීයක් තිබේද?,10,si
+12,si,සාමාජිකත්වයට ගාස්තුවක් තිබේද?,No - free,en
+13,en,Does the library have a cafeteria?,I don't know (out of scope),none
+14,ta,நூலகத்தின் தொலைபேசி எண் என்ன?,I don't know (out of scope),none
+15,si,පුස්තකාලයේ අධ්‍යක්ෂ කවුද?,I don't know (out of scope),none
