@@ -6,8 +6,8 @@
         "options": {
           "title": "Multilingual Assistant (EN / தமிழ் / සිංහල)",
           "subtitle": "Ask in English, Tamil or Sinhala.",
-          "allowedOrigins": "*",
-          "loadPreviousSession": "memory"
+          "allowedOrigins": "*"
+          
         },
         "public": true,
         "initialMessages": "Hello! Ask me anything about the documents. | வணக்கம்! ஆவணங்கள் பற்றி எதையும் கேளுங்கள். | ආයුබෝවන්! ලේඛන ගැන ඕනෑම දෙයක් අසන්න."
