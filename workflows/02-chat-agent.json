@@ -7,6 +7,7 @@
           "title": "Multilingual Assistant (EN / தமிழ் / සිංහල)",
           "subtitle": "Ask in English, Tamil or Sinhala.",
           "allowedOrigins": "*"
+         
           
         },
         "public": true,
@@ -35,7 +36,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+                "modelName": "models/gemini-3.5-flash-lite",
         "options": {
           "temperature": 0.1
         }

@@ -4,12 +4,12 @@ services:
     restart: unless-stopped
     ports:
       - "5678:5678"
+    
     environment:
       - GENERIC_TIMEZONE=Asia/Colombo
       - TZ=Asia/Colombo
       - N8N_SECURE_COOKIE=false
-            - N8N_RESTRICT_FILE_ACCESS_TO=/files/docs
-
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files/docs
     volumes:
       - n8n_data:/home/node/.n8n
       - ./sample-docs:/files/docs:ro
